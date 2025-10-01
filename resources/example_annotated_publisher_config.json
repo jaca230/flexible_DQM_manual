@@ -1,0 +1,176 @@
+{
+  "general-settings": {
+    "verbose": 2 # verbositry level: higher number == more information when spdlog is set to debug
+  },
+  "data-channels": { # Some more general publisher config info here: https://github.com/PIONEER-Experiment/zmq_publisher/wiki/Vanilla-config.json-usage
+    "midas-event-channel": {
+      "enabled": true, # enables this zmq channel
+      "zmq-address": "tcp://127.0.0.1:5555", # address to bind zmq publisher socket
+      "name": "DATA", # topic name for zmq publisher socket
+      "publishes-per-batch": 1, # Number of publishes before the channel will "take a break" from publishing
+      "publishes-ignored-after-batch": 0, # Number of publishes ignored when a channel is "taking a break". Set to 0 for no breaks to be taken.
+      "num-events-in-circular-buffer": 1, # Length of the circular buffer array. Processors add to the circular buffer.
+      "processors": [
+        {
+          "processor": "MidasEventProcessor", # Name of the processor class to use. Must be registered in main.cpp
+          "period-ms": 0, # How often to run this processor in milliseconds. 0 means as often as possible.
+          "midas_event_processor_config": { 
+            "clear-products-on-new-run": true, # Clear all products in the pipeline (configured below) at the start of a new run, except those in tags_to_omit_from_clear
+            "tags_to_omit_from_clear": [
+              "persistent",
+              "keep_me"
+            ]
+          },
+          "midas_receiver_config": { #config fed to the MidasReceiver class (https://github.com/jaca230/midas_receiver)
+            "host": "pioneerdaq", # MIDAS host name
+            "experiment": "DAQ", # MIDAS experiment name
+            "buffer": "SYSTEM", # MIDAS buffer name
+            "client-name": "MidasEventPublisher",
+            "event-id": -1, # Event ID to read. -1 means all events.
+            "get-all": false, # If true, it will make sure to receive all events. This means it will be BLOCKING and potentially slow down the DAQ. Leave false, which means it grabs events whenever it can (NON-BLOCKING).
+            "buffer-size": 1000, # How many events the receiver stores in it's buffer
+            "yield-timeout-ms": 1, # The "responsiveness" of the reciever to midas. Keep low for higher data rates  
+            "num-events-per-retrieval": 1 # How many events the reciever retries from the midas buffer per cycle.
+          },
+          "pipeline_config": { # Config for the analysis pipeline (https://github.com/jaca230/analysis_pipeline), which is run on each event
+            "plugin_libraries": [ # Shared libraries loaded in as plugins for the pipeline, these should all be automatically built alongside the publisher
+              "build/lib/libunpacker_data_products_core.so", # core used for all internal data products
+              "build/lib/libmidas_event_unpacker_plugin.so", # provides base class for unpacking midas events
+              "build/lib/libdata_products.so", # provides the nearline data products
+              "build/lib/libunpackers.so", # provides the nearline unpackers
+              "build/lib/libsbfoster_midas_unpacking_pipeline_plugin.so", # provides the stage to execute the nearline unpacker
+              "build/lib/libwfd5_pipeline_plugin.so" # provides the analysis stages
+            ],
+            "pipeline": [ #config for each the of stages in the pipeline.
+              {
+                "id": "unpacker", # name for stage in pipeline that can be accessed via "next" stages that have no stage the point to them via "next" are "entry points"
+                "type": "SbfosterMidasEventUnpackerStage", #Class name of the stage, formed in code via ROOT's reflection
+                "parameters": {
+                  "unpacker_class": "unpackers::WFD5EventUnpacker" # Class name of unpacker to use, formed in code via ROOT's reflection
+                },
+                "next": ["mapping"] # next stage(s) to run after this one completes. I've decided to leave everything single threaded for simplicitly, but in general you this can "branch" into multiple threads
+              },
+              { # see https://github.com/jaca230/wfd5_pipeline_plugin/tree/psi_beamtime_2025 for what each of these stages does
+                "id": "mapping",
+                "type": "WFD5ChannelMappingStage",
+                "parameters": {
+                  "input_product": "WFD5WaveformCollection",
+                  "channel_map_file": "config/channel_map.json" 
+                },
+                "next": ["jitter_correction"]
+              },
+              {
+                "id": "jitter_correction",
+                "type": "WFD5JitterCorrectionStage",
+                "parameters": {
+                  "input_product": "WFD5WaveformCollection",
+                  "pedestal_file": "config/pedestals.json"
+                },
+                "next": ["pedestal"]
+              },
+              {
+                "id": "pedestal",
+                "type": "WFD5PedestalCorrectionStage",
+                "parameters": {
+                  "input_product": "WFD5WaveformCollection",
+                  "pedestal_nsamples": 20,
+                  "pedestal_method": "first"
+                },
+                "next": ["integrator"]
+              },
+              {
+                "id": "integrator",
+                "type": "WFD5WaveformsIntegratorStage",
+                "parameters": {
+                  "input_product": "WFD5WaveformCollection",
+                  "product_name": "WFD5TraceIntegralCollection",
+                  "nsigma": 10.0,
+                  "search_method": 1,
+                  "presample_config": [25, 100],
+                  "seed_index": -1,
+                  "seeded_search_window": -1
+                },
+                "next": ["event_builder"]
+              },
+              {
+                "id": "event_builder",
+                "type": "WFD5HodoscopeEventBuilderStage",
+                "parameters": {
+                  "integral_input": "WFD5TraceIntegralCollection",
+                  "waveform_input": "WFD5WaveformCollection",
+                  "output_product": "HodoscopeEvent",
+                  "detector_system": "HODO"
+                },
+                "next": ["position_histogram"]
+              },
+              {
+                "id": "position_histogram",
+                "type": "WFD5HodoscopePositionHistogramStage",
+                "parameters": {
+                  "input_product": "HodoscopeEvent",
+                  "output_product": "HodoscopePositionHistogram",
+                  "title": "Hodoscope Position",
+                  "x_min": -7,
+                  "x_max": 7,
+                  "y_min": -7,
+                  "y_max": 7
+                },
+                "next": ["integral_histogram"]
+              },
+              {
+                "id": "integral_histogram",
+                "type": "WFD5WaveformIntegralHistogramStage",
+                "parameters": {
+                  "input_product": "WFD5TraceIntegralCollection",
+                  "product_name": "WFD5TraceIntegralHistogramCollection",
+                  "title_prefix": "Integral",
+                  "bins": 100,
+                  "relative_min": -200,
+                  "relative_max": 200
+                },
+                "next": ["cleanup"]
+              },
+              {
+                "id": "cleanup",
+                "type": "ClearProductsStage",
+                "parameters": {
+                  "products": [
+                    "FC7HeaderCollection",
+                    "WFD5ChannelHeaderCollection",
+                    "WFD5HeaderCollection",
+                    "WFD5WaveformHeaderCollection"
+                  ]
+                },
+                "next": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "odb-channel": { #This channel will dump the entire ODB every once in a while. Not currently used in the DQM webpage.
+      "enabled": false,
+      "zmq-address": "tcp://127.0.0.1:5556",
+      "name": "ODB",
+      "publishes-per-batch": 1,
+      "publishes-ignored-after-batch": 0,
+      "num-events-in-circular-buffer": 1,
+      "processors": [
+        {
+          "processor": "MidasOdbProcessor",
+          "period-ms": 10000,
+          "midas_receiver_config": {
+            "host": "pioneerdaq",
+            "experiment": "DAQ",
+            "buffer": "SYSTEM",
+            "client-name": "MidasEventPublisher",
+            "event-id": -1,
+            "get-all": false,
+            "buffer-size": 1000,
+            "yield-timeout-ms": 1
+          }
+        }
+      ]
+    }
+  }
+}

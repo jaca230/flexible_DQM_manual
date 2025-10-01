@@ -1,0 +1,717 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-8.5.10">
+    
+    
+      
+        <title>Software Overview - Flexible DQM Manual</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.975780f9.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.2505c338.min.css">
+        
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/print-site-enum-headings1.css">
+    
+      <link rel="stylesheet" href="../css/print-site-enum-headings2.css">
+    
+      <link rel="stylesheet" href="../css/print-site-enum-headings3.css">
+    
+      <link rel="stylesheet" href="../css/print-site-enum-headings4.css">
+    
+      <link rel="stylesheet" href="../css/print-site-enum-headings5.css">
+    
+      <link rel="stylesheet" href="../css/print-site-enum-headings6.css">
+    
+      <link rel="stylesheet" href="../css/print-site.css">
+    
+      <link rel="stylesheet" href="../css/print-site-material.css">
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="None" data-md-color-accent="None">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#software-overview" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Flexible DQM Manual" class="md-header__button md-logo" aria-label="Flexible DQM Manual" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Flexible DQM Manual
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Software Overview
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Flexible DQM Manual" class="md-nav__button md-logo" aria-label="Flexible DQM Manual" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Flexible DQM Manual
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        Home
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wikis/" class="md-nav__link">
+        Wikis and Tutorials
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          Software Overview
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        Software Overview
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-three-applications" class="md-nav__link">
+    Why Three Applications?
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-flow-diagram-for-midas-experiment-data" class="md-nav__link">
+    Data Flow Diagram For Midas Experiment Data
+  </a>
+  
+    <nav class="md-nav" aria-label="Data Flow Diagram For Midas Experiment Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zeromq-publisher-c" class="md-nav__link">
+    ZeroMQ Publisher (C++)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#webserver-backend-python" class="md-nav__link">
+    Webserver Backend (Python)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#webapp-frontend-react-javascript" class="md-nav__link">
+    Webapp Frontend (React / JavaScript)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    Summary
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-diagrams" class="md-nav__link">
+    Dependency Diagrams
+  </a>
+  
+    <nav class="md-nav" aria-label="Dependency Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zeromq-publisher-c_1" class="md-nav__link">
+    ZeroMQ Publisher (C++)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zeromq-receiver-and-fastapi-webserver-python" class="md-nav__link">
+    ZeroMQ Receiver and FastAPI Webserver (Python)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-quality-monitor-webapp-javascript-react" class="md-nav__link">
+    Data Quality Monitor Webapp (JavaScript / React)
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tech_stack/" class="md-nav__link">
+        Technology Stack Overview
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        Environment
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        Installing and Running the DQM Components
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configure/" class="md-nav__link">
+        Configuring the DQM components
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../miscellaneous/" class="md-nav__link">
+        Miscellaneous
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-three-applications" class="md-nav__link">
+    Why Three Applications?
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-flow-diagram-for-midas-experiment-data" class="md-nav__link">
+    Data Flow Diagram For Midas Experiment Data
+  </a>
+  
+    <nav class="md-nav" aria-label="Data Flow Diagram For Midas Experiment Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zeromq-publisher-c" class="md-nav__link">
+    ZeroMQ Publisher (C++)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#webserver-backend-python" class="md-nav__link">
+    Webserver Backend (Python)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#webapp-frontend-react-javascript" class="md-nav__link">
+    Webapp Frontend (React / JavaScript)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    Summary
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-diagrams" class="md-nav__link">
+    Dependency Diagrams
+  </a>
+  
+    <nav class="md-nav" aria-label="Dependency Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zeromq-publisher-c_1" class="md-nav__link">
+    ZeroMQ Publisher (C++)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zeromq-receiver-and-fastapi-webserver-python" class="md-nav__link">
+    ZeroMQ Receiver and FastAPI Webserver (Python)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-quality-monitor-webapp-javascript-react" class="md-nav__link">
+    Data Quality Monitor Webapp (JavaScript / React)
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="software-overview">Software Overview</h1>
+<h2 id="why-three-applications">Why Three Applications?</h2>
+<p>The system is split into three distinct applications to separate concerns and optimize performance:</p>
+<ol>
+<li>
+<p><strong>ZeroMQ Publisher (C++)</strong> handles real-time data acquisition, low-level preprocessing, and event publishing. Its C++ implementation allows for high-performance, parallelized pipelines using Intel TBB.</p>
+</li>
+<li>
+<p><strong>ZeroMQ Receiver and FastAPI Webserver (Python)</strong> serves as a flexible backend that receives, buffers, and optionally processes event data from the C++ publisher, exposing it via HTTP endpoints. This layer can be extended to serve or corroborate data from multiple publishers (experiments) and other data sources, or alternatively, one can run a separate API instance per experiment to isolate data streams. Additionally, the FastAPI backend can be swapped with a different webserver implementation, so long as it provides the same HTTP endpoints required by the webapp.</p>
+</li>
+<li>
+<p><strong>Data Quality Monitor Webapp (JavaScript / React)</strong> provides an interactive frontend for visualization and monitoring. Built with React and Plotly, it focuses exclusively on the user interface and dynamic charting, leaving data acquisition and backend processing to other components. Plot packages for specific experiments can be added as remote plugins, enabling a modular and extensible frontend architecture. The client interacts with this webserver, allowing for any user to construct their own custom view without </p>
+</li>
+</ol>
+<p>This separation allows each component to use the most suitable language, library ecosystem, and runtime optimizations while maintaining modularity, scalability, and ease of maintenance. Furthermore, each component can run on its own machine, allowing resources to be separated for performance-critical applications.</p>
+<hr />
+<h2 id="data-flow-diagram-for-midas-experiment-data">Data Flow Diagram For Midas Experiment Data</h2>
+<p><img alt="DQM_Data_Flow" src="../images/DQM_High_Level_Structure.png" style="max-width:100%; height:auto;" /></p>
+<h3 id="zeromq-publisher-c">ZeroMQ Publisher (C++)</h3>
+<ul>
+<li><strong>MIDAS Receiver</strong> – Reads event data directly from a running MIDAS experiment.</li>
+<li><strong>Analysis Pipeline</strong> – Framework to build pipelines out of modular stages, for the publisher use case we generally follow this pattern:</li>
+<li><strong>Event Unpacker</strong>: Translates raw MIDAS banks into structured data.</li>
+<li><strong>Event Analyzer Stages</strong>: Optional processing and filtering, e.g., histogramming or feature extraction.</li>
+<li><strong>Event Serializer</strong>: Converts processed data into serialized objects (JSON) suitable for transmission.</li>
+<li><strong>Event Buffer</strong> – Stores serialized events before publishing.</li>
+<li>Events are published over <strong>ZeroMQ sockets</strong> to downstream consumers.</li>
+</ul>
+<hr />
+<h3 id="webserver-backend-python">Webserver Backend (Python)</h3>
+<ul>
+<li><strong>ZeroMQ Receiver</strong> – Subscribes to events published by the C++ layer.</li>
+<li><strong>Received Data Buffer</strong> – Buffers incoming events for short-term access.</li>
+<li><strong>HTTP Endpoints</strong> – Expose buffered data through a REST API (e.g., GET requests for recent events or statistics, POST requests for configuration or control).</li>
+<li>This layer decouples the high-rate publisher from user-facing services, enabling scaling, validation, and integration of multiple data sources.</li>
+</ul>
+<hr />
+<h3 id="webapp-frontend-react-javascript">Webapp Frontend (React / JavaScript)</h3>
+<ul>
+<li><strong>Configurable Plot Displays</strong> – Interactive dashboards built in React and Plotly.</li>
+<li>Pulls event data from the backend’s HTTP endpoints and dynamically renders charts.</li>
+<li>Plot packages can be extended through remote plugins, allowing experiment-specific visualizations without modifying the core webapp.</li>
+</ul>
+<hr />
+<h3 id="summary">Summary</h3>
+<p>This architecture provides a clean separation of concerns:</p>
+<ul>
+<li><strong>Publisher</strong> handles acquisition and initial processing.</li>
+<li><strong>Backend</strong> provides data access and management via APIs.</li>
+<li><strong>Frontend</strong> focuses on visualization.</li>
+</ul>
+<p>The modular design ensures that each component can evolve independently—for example, replacing MIDAS with another DAQ, swapping the backend for a different web framework, or customizing frontend plots for new experiments.</p>
+<hr />
+<h2 id="dependency-diagrams">Dependency Diagrams</h2>
+<p>Each application has it's own set of dependencies. Below are diagrams indicating dependency flow near top level. Most dependencies are automatically installed by package managers, other than those noted in <a href="../environment/">the environment page</a>.</p>
+<hr />
+<h3 id="zeromq-publisher-c_1">ZeroMQ Publisher (C++)</h3>
+<p><img alt="ZeroMQ Publisher Software Diagram" src="../images/zmq-publisher-dep.png" style="max-width:100%; height:auto;" />
+<strong>Note:</strong> <a href="../images/zmq-publisher-dep.svg">an SVG version of this diagram with links to each repository is avaiable here</a>.</p>
+<hr />
+<h3 id="zeromq-receiver-and-fastapi-webserver-python">ZeroMQ Receiver and FastAPI Webserver (Python)</h3>
+<p><img alt="ZeroMQ Receiver and FastAPI Webserver Software Diagram" src="../images/zmq-receiver-dep.png" style="max-width:100%; height:auto;" />
+<strong>Note:</strong> <a href="../images/zmq-receiver-dep.svg">an SVG version of this diagram with links to each repository is avaiable here</a>.</p>
+<hr />
+<h3 id="data-quality-monitor-webapp-javascript-react">Data Quality Monitor Webapp (JavaScript / React)</h3>
+<p><img alt="Data Quality Monitor Webapp Software Diagram" src="../images/webpage-dep.png" style="max-width:100%; height:auto;" />
+<strong>Note:</strong> <a href="../images/webpage-dep.svg">an SVG version of this diagram with links to each repository is avaiable here</a>.</p>
+<hr />
+
+  <hr>
+<div class="md-source-file">
+  <small>
+    
+      Last update:
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">August 18, 2025</span>
+      
+    
+  </small>
+</div>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+    <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      
+        
+        <a href="../wikis/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Wikis and Tutorials" rel="prev">
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              Wikis and Tutorials
+            </div>
+          </div>
+        </a>
+      
+      
+        
+        <a href="../tech_stack/" class="md-footer__link md-footer__link--next" aria-label="Next: Technology Stack Overview" rel="next">
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              Technology Stack Overview
+            </div>
+          </div>
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.16e2a7d4.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.5a2dcb6a.min.js"></script>
+      
+        <script src="../js/print-site.js"></script>
+      
+    
+    
+  </body>
+</html>
